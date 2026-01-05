@@ -7,3 +7,7 @@ exports.runRuleEngine = async (userId, from, message) => {
 
   const data = settings.data();
   if (!data.automation_enabled) return null;
+
+  // Check business hours
+  const hours = await isWithinBusinessHours(userId);
+  if (!hours) return data.away_message;
