@@ -8,3 +8,17 @@ exports.handleIncomingMessage = async (req, res) => {
     if (!from || !to || !message) {
       return res.sendStatus(200);
     }
+
+    // Find business whatsapp number
+    const snap = await db
+    .collection('whatsapp_numbers')
+    .where('phone_number', '==', to)
+    .limit(1)
+    .get();
+
+    if (snap.empty) return res.sendStatus(200);
+
+    const businesss = snap.docs[0].data();
+    const userId = businesss.user_id;
+
+    
