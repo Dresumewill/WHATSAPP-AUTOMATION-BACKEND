@@ -21,4 +21,13 @@ exports.handleIncomingMessage = async (req, res) => {
     const businesss = snap.docs[0].data();
     const userId = businesss.user_id;
 
+    // Process automation
+    await processAutomation({ userId, from, message });
+
+    res.sendStatus(200);
+  } catch (error) {
+    console.error( err);
+    res.sendStatus(500);
+  }
+};
     
