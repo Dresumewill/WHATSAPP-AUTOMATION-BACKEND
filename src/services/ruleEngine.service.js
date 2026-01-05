@@ -24,3 +24,24 @@ exports.runRuleEngine = async (userId, from, message) => {
     });
     return data.welcome_message;
   }
+
+  // Keyword rules
+  const rulesSnap = await db
+    .collection('automation_rules')
+    .where('user_id', '==', userId)
+    .where('rule_type', '==', 'keyword')
+    .get();
+
+  const text = message.toLowerCase();
+
+  for (const doc of rulesSnap.docs) {
+    const rule = doc.data();
+    for (const keyword of rule.keywords) {
+      if (text.includes(keyword.toLowerCase())) {
+        return rule.reply_text;
+      }
+    }
+  }
+
+  return null;
+};
